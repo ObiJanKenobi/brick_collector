@@ -5,6 +5,7 @@ import 'package:brick_collector/services/collection_sync_service.dart';
 import 'package:brick_collector/services/group_service.dart';
 import 'package:brick_collector/ui/modals/sync_progress_modal.dart';
 import 'package:brick_collector/util/rebrickable_url_parser.dart';
+import 'package:brick_collector/ui/version_label.dart';
 
 import '../common_libs.dart';
 import '../util/format_age.dart';
@@ -131,6 +132,7 @@ class NavMenuState extends State<NavMenu> {
               const Divider(height: 1),
               _accountItem(context),
               _syncItem(context),
+              const VersionLabel(),
             ]),
           );
         });
