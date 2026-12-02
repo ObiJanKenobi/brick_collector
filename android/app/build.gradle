@@ -50,10 +50,6 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
-    kotlinOptions {
-        jvmTarget = '1.8'
-    }
-
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
     }
@@ -64,13 +60,24 @@ android {
         targetSdkVersion flutter.targetSdkVersion
         versionCode gitVer
         versionName flutter.versionName
-        archivesBaseName = "$defaultConfig.applicationId-$defaultConfig.versionName+$gitVer"
     }
 
     buildTypes {
         release {
             signingConfig signingConfigs.debug
         }
+    }
+}
+
+// APK/AAB file names, e.g. com.example.brick_collector-1.0.4+29 (Gradle 9
+// dropped the archivesBaseName convention).
+base {
+    archivesName = "${android.defaultConfig.applicationId}-${android.defaultConfig.versionName}+$gitVer"
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8
     }
 }
 
